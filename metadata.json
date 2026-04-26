@@ -1,0 +1,5 @@
+{
+  "name": "VentureScout",
+  "description": "Discover local businesses to invest in or partner with based on your available capital. Uses AI to analyze ROI and draft personalized outreach.",
+  "requestFramePermissions": ["geolocation"]
+}

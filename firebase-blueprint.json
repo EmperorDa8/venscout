@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile containing their capital and investment preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "capital": {
+          "type": "number",
+          "description": "Available capital for investment"
+        },
+        "preferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Preferred industries or business types"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "SavedBusiness": {
+      "title": "SavedBusiness",
+      "description": "A business the user has saved for potential investment.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The UID of the user who saved this business"
+        },
+        "businessId": {
+          "type": "string",
+          "description": "Unique identifier for the business (e.g., Google Maps Place ID)"
+        },
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "estimatedValue": {
+          "type": "number"
+        },
+        "matchScore": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["saved", "contacted", "negotiating", "invested", "passed"]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "contractText": {
+          "type": "string"
+        },
+        "contractStatus": {
+          "type": "string",
+          "enum": ["draft", "signed"]
+        },
+        "contractSignedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "businessId", "name", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores user profiles."
+    },
+    "/saved_businesses/{docId}": {
+      "schema": {
+        "$ref": "#/entities/SavedBusiness"
+      },
+      "description": "Stores businesses saved by users."
+    }
+  }
+}
